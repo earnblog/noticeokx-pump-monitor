@@ -246,17 +246,17 @@ def scan_signals(vol_threshold, min_vol_usdt):
             t for t in tickers
             if t["instId"].endswith(suffix)
             and t["instId"].replace(suffix, "") not in EXCLUDED_BASE
-            and float(t.get("volCcy24h", 0)) * float(t.get("last", 1)) >= min_vol_usdt
+            and float(t.get("volCcy24h") or 0) * float(t.get("last") or 1) >= min_vol_usdt
         ]
         for t in candidates:
             inst_id = t["instId"]
             last = float(t.get("last", 0))
             if last == 0: continue
 
-            high24h      = float(t.get("high24h", last))
-            low24h       = float(t.get("low24h",  last))
-            open24h      = float(t.get("open24h", last))
-            vol_usdt_24h = float(t.get("volCcy24h", 0)) * last
+            high24h      = float(t.get("high24h")  or last)
+            low24h       = float(t.get("low24h")   or last)
+            open24h      = float(t.get("open24h")  or last)
+            vol_usdt_24h = float(t.get("volCcy24h") or 0) * last
             pct_24h      = (last - open24h) / open24h * 100 if open24h else 0
             dist_from_high = (high24h - last) / high24h * 100 if high24h else 0
 
